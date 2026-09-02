@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #F2C238;
+  --color-gold-light: #F7D56B;
+  --color-gold-dark: #C99A1A;
+
+  --color-orange-red: #E54B2A;
+  --color-orange-red-light: #EE7053;
+  --color-orange-red-dark: #B83416;
+
+  --color-deep-teal: #1F7275;
+  --color-deep-teal-light: #2C9C9F;
+  --color-deep-teal-dark: #144D4F;
+
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-light: #262626;
+  --color-charcoal-dark: #0F0F0F;
+
+  --color-magenta: #E63988;
+  --color-magenta-light: #F06EA8;
+  --color-magenta-dark: #B81E65;
+
+  --color-cream: #FAF6EE;
+  --color-cream-dark: #ECE5D5;
+
+  --font-bungee: "Bungee Shade", cursive, sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-editorial: "Playfair Display", serif;
+}
+
+:root {
+  --bg-current: #F2C238;
+}
+
+html {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #1A1A1A;
+  color: #FAF6EE;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E54B2A;
+}
+
+/* Duotone Color Gradients and Blend Modes */
+.duotone-gold {
+  filter: url('#duotone-gold') contrast(115%) brightness(95%);
+}
+
+.duotone-orange {
+  filter: url('#duotone-orange') contrast(120%) brightness(90%);
+}
+
+.duotone-teal {
+  filter: url('#duotone-teal') contrast(110%) brightness(95%);
+}
+
+/* Retro Halftone & Grain Overlays */
+.film-grain-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Noise Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Cursor default hide for devices with precise pointers */
+@media (pointer: fine) {
+  body.custom-cursor-active {
+    cursor: none;
+  }
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}

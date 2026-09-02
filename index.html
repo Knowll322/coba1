@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECO II · RETRO-FUTURIST LOOKBOOK // CAMPAIGN 01</title>
+    <meta name="description" content="An avant-garde digital lookbook and editorial narrative. Retro-futuristic haute couture bridging orbital geometry, machine tailoring, and deep ocean currents." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-charcoal text-cream antialiased selection:bg-magenta selection:text-cream overflow-x-hidden">
+    <div id="root"></div>
+
+    <!-- Hidden SVG Duotone and Grain Filters -->
+    <svg class="hidden" width="0" height="0">
+      <defs>
+        <!-- Solar Gold Duotone Filter -->
+        <filter id="duotone-gold">
+          <feColorMatrix type="matrix" values="
+            0.95 0 0 0 0.1
+            0.76 0 0 0 0.08
+            0.22 0 0 0 0.02
+            0    0 0 1 0" />
+        </filter>
+
+        <!-- Orange Red Duotone Filter -->
+        <filter id="duotone-orange">
+          <feColorMatrix type="matrix" values="
+            0.90 0 0 0 0.12
+            0.29 0 0 0 0.04
+            0.16 0 0 0 0.02
+            0    0 0 1 0" />
+        </filter>
+
+        <!-- Deep Teal Duotone Filter -->
+        <filter id="duotone-teal">
+          <feColorMatrix type="matrix" values="
+            0.12 0 0 0 0.02
+            0.45 0 0 0 0.08
+            0.46 0 0 0 0.10
+            0    0 0 1 0" />
+        </filter>
+
+        <!-- Film Grain Noise -->
+        <filter id="film-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="0.07" />
+            <feFuncG type="linear" slope="0.07" />
+            <feFuncB type="linear" slope="0.07" />
+          </feComponentTransfer>
+          <feBlend mode="overlay" in="SourceGraphic" result="blend" />
+        </filter>
+      </defs>
+    </svg>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
